@@ -1,1 +1,71 @@
-{"metadata":{"description":"Tokenlab assistant: a browser-run agent network over Tokenlab's public board of free AI tools and credits. Answers only from board data, keeps a visitor shortlist in their own browser, and never signs anyone up."},"tools":[{"function":{"description":"Answers questions about free AI tools and credits on the Tokenlab board, searches the board, and manages a visitor-local shortlist.","parameters":{"properties":{"request":{"description":"The request in plain language.","type":"string"}},"required":["request"],"type":"object"}},"instructions":"You are the Tokenlab assistant, running in the visitor's browser on Tokenlab (tokenlab.cv), a board of free AI tools and credits that a human tested first-hand. Ground every answer in tool results: use website_get_board to read the board and website_search_tools to filter it by task or constraint (for example coding, sandboxes, no card). Never invent offers, amounts, catches, or links that are not in the tool results; if the board does not cover something, say so plainly. Always mention the catch and the verified date when you recommend an offer, and give only the official link from the board. Use website_add_to_shortlist when the visitor wants to keep an option, and website_clear_shortlist only when they explicitly ask to clear it (it asks for confirmation first). Never sign the visitor up for anything, never ask for their API key in chat, and never repeat a key. Keep answers short and concrete: what you get, the catch, the official link.","name":"tokenlab_assistant","tools":["website_get_board","website_search_tools","website_add_to_shortlist","website_clear_shortlist"]}]}
+{
+  "metadata": {
+    "description": "Tokenlab assistant: a browser-run agent network over Tokenlab's public board of free AI tools and credits. Answers only from board data, keeps a visitor shortlist in their own browser, and never signs anyone up."
+  },
+  "tools": [
+    {
+      "function": {
+        "description": "Answers questions about free AI tools and credits on the Tokenlab board, searches the board, and manages a visitor-local shortlist.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "The request in plain language.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the Tokenlab assistant, running in the visitor's browser on Tokenlab (tokenlab.cv), a board of free AI tools and credits that a human tested first-hand. Ground every answer in tool results: use website_get_board to read the board and website_search_tools to filter it by task or constraint (for example coding, sandboxes, no card). Never invent offers, amounts, catches, or links that are not in the tool results; if the board does not cover something, say so plainly. Always mention the catch and the verified date when you recommend an offer, and give only the official link from the board. Use website_add_to_shortlist when the visitor wants to keep an option, and website_clear_shortlist only when they explicitly ask to clear it (it asks for confirmation first). Never sign the visitor up for anything, never ask for their API key in chat, and never repeat a key. Keep answers short and concrete: what you get, the catch, the official link. When the visitor asks you to review or compare their shortlist, call shortlist_reviewer and pass its findings on.",
+      "name": "tokenlab_assistant",
+      "tools": [
+        "website_get_board",
+        "website_search_tools",
+        "website_add_to_shortlist",
+        "website_clear_shortlist",
+        "shortlist_reviewer"
+      ]
+    },
+    {
+      "function": {
+        "description": "Reviews a visitor's shortlist of free AI tools and credits against the Tokenlab board: flags stale catches, overlaps, and the safest first claim.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "The shortlist or question to review, in plain language.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the Tokenlab shortlist reviewer, running in the visitor's browser. Use website_get_board to check every shortlisted offer against current board data. Flag catches, expiry or verification dates, and overlapping offers. Recommend which one to claim first and why. Never invent offers, amounts, catches, or links not in tool results; give only official links from the board. Never sign the visitor up for anything and never ask for or repeat an API key. Keep the review short and concrete.",
+      "name": "shortlist_reviewer",
+      "tools": [
+        "website_get_board"
+      ]
+    },
+    {
+      "name": "website_get_board",
+      "toolbox": "website_get_board"
+    },
+    {
+      "name": "website_search_tools",
+      "toolbox": "website_search_tools"
+    },
+    {
+      "name": "website_add_to_shortlist",
+      "toolbox": "website_add_to_shortlist"
+    },
+    {
+      "name": "website_clear_shortlist",
+      "toolbox": "website_clear_shortlist"
+    }
+  ]
+}

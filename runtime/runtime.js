@@ -27,11 +27,11 @@
     network = await (await fetch(entry.hocon.replace("./", ""))).json();
     frontAgent = network.tools.find(t => t.name === entry.front_man);
     const list = $("agent-list");
-    for (const t of network.tools) {
+    for (const t of network.tools.filter(t => t.function)) {
       const li = document.createElement("li");
       li.innerHTML = "<strong></strong> — <span></span>";
       li.querySelector("strong").textContent = t.name;
-      li.querySelector("span").textContent = t.function.description;
+      li.querySelector("span").textContent = (t.function && t.function.description) || "";
       list.appendChild(li);
     }
   }
@@ -45,10 +45,13 @@
   }
 
   function toolDefs() {
-    return Object.entries(window.TokenlabActions).map(([name, a]) => ({
+    const defs = Object.entries(window.TokenlabActions).map(([name, a]) => ({
       type: "function",
       function: { name: "website_" + name, description: a.description, parameters: a.parameters }
     }));
+    const reviewer = network && network.tools.find(t => t.name === "shortlist_reviewer");
+    if (reviewer) defs.push({ type: "function", function: { name: "shortlist_reviewer", description: reviewer.function.description, parameters: reviewer.function.parameters } });
+    return defs;
   }
 
   function confirmAction(name, args) {
@@ -71,6 +74,10 @@
   }
 
   async function runTool(name, args) {
+    if (name === "shortlist_reviewer") {
+      const board = await window.TokenlabActions.get_board.run({});
+      return { ok: true, reviewer: "shortlist_reviewer", request: (args && args.request) || "", board: board.offers, note: "Review the shortlist against this board data: flag catches and verified dates, recommend the safest first claim." };
+    }
     const actionName = name.replace(/^website_/, "");
     const action = window.TokenlabActions[actionName];
     if (!action) return { ok: false, error: "Unknown tool " + name };

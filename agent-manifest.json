@@ -1,1 +1,61 @@
-{"actions":{"agentTools":["get_board","search_tools","add_to_shortlist","clear_shortlist"],"module":"./site-actions.js","version":1},"allowed_peers":[],"brand":"Tokenlab Assistant","deployment":{"browser_mock":false,"direct_byok":true,"mode":"static","self_contained_runtime":true},"llm_router":{"base_url":"https://api.otari.ai/api/v1","byok_router":"https://api.otari.ai/api/v1","mock":false},"networks":[{"description":"Ask Tokenlab's board of human-tested free AI tools and credits; search by task, keep a shortlist in your browser.","front_man":"tokenlab_assistant","hocon":"./tokenlab.network.json","name":"tokenlab","sample_queries":["What free sandbox credits can I get without a card?","Search the board for coding tools","Add E2B to my shortlist","Clear my shortlist"],"tags":["free-ai-tools","credits","agentified-website"]}],"peer_policy":{"deny_origins":[],"mode":"closed","note":"Tokenlab calls no partner sites; page-local actions only, in the visitor's browser."}}
+{
+  "actions": {
+    "agentTools": [
+      "get_board",
+      "search_tools",
+      "add_to_shortlist",
+      "clear_shortlist"
+    ],
+    "module": "./site-actions.js",
+    "version": 1,
+    "effects": {
+      "read": [
+        "get_board",
+        "search_tools"
+      ],
+      "write": [
+        "add_to_shortlist"
+      ],
+      "irreversible": [
+        "clear_shortlist"
+      ]
+    }
+  },
+  "allowed_peers": [],
+  "brand": "Tokenlab Assistant",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "mode": "static",
+    "self_contained_runtime": true
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Ask Tokenlab's board of human-tested free AI tools and credits; search by task, keep a shortlist in your browser.",
+      "front_man": "tokenlab_assistant",
+      "hocon": "./tokenlab.network.json",
+      "name": "tokenlab",
+      "sample_queries": [
+        "What free sandbox credits can I get without a card?",
+        "Search the board for coding tools",
+        "Add E2B to my shortlist",
+        "Clear my shortlist"
+      ],
+      "tags": [
+        "free-ai-tools",
+        "credits",
+        "agentified-website"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Tokenlab calls no partner sites; page-local actions only, in the visitor's browser."
+  }
+}

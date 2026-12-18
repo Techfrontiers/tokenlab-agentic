@@ -18,3 +18,7 @@ Serve this folder over HTTPS (or localhost) with CORS `*` on the JSON files, ope
 ## License
 
 MIT. Board content © SYDEAR.
+
+## Conformance
+
+Checked 18 December 2026 with the official checker (`node conformance/check_site.mjs https://tokenlab.cv/` from cognizant-ai-labs/agentic-web): **Result: PASS** — files and page meet the Stage 1 criteria (S1–S2, M1–M5, L1, N1–N12, F1, R1, P1, P3–P6). P2 was skipped because no `CONFORMANCE_OTARI_API_KEY` was set, so a real model accepting the page's request was not confirmed by the checker.
