@@ -126,6 +126,18 @@
       const r = await runTool("website_clear_shortlist", {});
       return r.ok ? "Shortlist cleared." : r.error;
     }
+    if (/review|compare/i.test(text)) {
+      say("tool", "Demo mode calls shortlist_reviewer {}");
+      const r = await runTool("shortlist_reviewer", { request: text });
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem("tokenlab-shortlist") || "[]"); } catch (e) {}
+      if (!saved.length) {
+        return "shortlist_reviewer (demo mode): Your shortlist is empty. Add an offer first (for example: \"Add E2B to my shortlist\"), then ask me to review it.";
+      }
+      const matched = saved.map(s => r.board.find(b => b.id === s.id) || s);
+      const lines = matched.map(p => "- " + p.name + ": " + (p.offer || "") + (p.offerNote ? " " + p.offerNote : "") + (p.catch ? " | Catch: " + p.catch : "") + (p.verified ? " (verified " + p.verified + ")" : ""));
+      return "shortlist_reviewer (demo mode, no model):\n" + lines.join("\n") + "\nTip: check each catch and official link before claiming. Add your own API key in AI model settings for full multi-agent comparison.";
+    }
     const add = text.match(/add\s+(\w+)/i);
     if (add) {
       const r = await runTool("website_add_to_shortlist", { id: add[1].toLowerCase() });
